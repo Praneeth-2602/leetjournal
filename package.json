@@ -1,0 +1,108 @@
+{
+  "name": "dsa-pattern-journal",
+  "displayName": "DSA Pattern Journal",
+  "description": "Log DSA problems with pattern tags and your own intuition. Spaced repetition built in.",
+  "version": "0.1.0",
+  "publisher": "your-publisher-name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/dsa-pattern-journal"
+  },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "keywords": ["leetcode", "dsa", "competitive programming", "spaced repetition", "algorithms"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "dsaJournal.capture",
+        "title": "DSA Journal: Log a Problem",
+        "icon": "$(add)"
+      },
+      {
+        "command": "dsaJournal.showDue",
+        "title": "DSA Journal: Show Due Reviews",
+        "icon": "$(clock)"
+      },
+      {
+        "command": "dsaJournal.refresh",
+        "title": "DSA Journal: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "dsaJournal.clearFilter",
+        "title": "DSA Journal: Clear Pattern Filter"
+      },
+      {
+        "command": "dsaJournal.deleteProblem",
+        "title": "DSA Journal: Delete Problem",
+        "icon": "$(trash)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "dsaJournal.capture",
+        "key": "ctrl+shift+l",
+        "mac": "cmd+shift+l"
+      },
+      {
+        "command": "dsaJournal.showDue",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "dsaJournalContainer",
+          "title": "DSA Journal",
+          "icon": "$(book)"
+        }
+      ]
+    },
+    "views": {
+      "dsaJournalContainer": [
+        {
+          "id": "dsaJournal.sidebar",
+          "name": "Pattern Journal",
+          "icon": "$(book)"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "dsaJournal.capture",
+          "when": "view == dsaJournal.sidebar",
+          "group": "navigation"
+        },
+        {
+          "command": "dsaJournal.showDue",
+          "when": "view == dsaJournal.sidebar",
+          "group": "navigation"
+        },
+        {
+          "command": "dsaJournal.refresh",
+          "when": "view == dsaJournal.sidebar",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.3.0"
+  }
+}
